@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispositivo Vigilanza - ASP Sicilia (SIFO 2025)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light background for poster effect */
+        }
+        .poster-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            background: #ffffff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 3rem;
+            border-top: 8px solid #1D4ED8; /* Primary Blue accent */
+        }
+        .pie-chart-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            width: 100%;
+            height: 350px;
+        }
+        .pie-chart {
+            transform: rotate(-90deg);
+        }
+        /* Custom colors based on requested palette */
+        .color-primary { color: #1D4ED8; } /* Blue-700 */
+        .color-secondary { color: #059669; } /* Emerald-600 */
+        .bg-primary { background-color: #1D4ED8; }
+        .bg-secondary { background-color: #059669; }
+        /* SVG colors for charts */
+        .fill-c1 { fill: #1D4ED8; } /* IIb */
+        .fill-c2 { fill: #34D399; } /* IIa - Light Green */
+        .fill-c3 { fill: #059669; } /* III - Dark Green */
+        .fill-c4 { fill: #9CA3AF; } /* I - Grey */
+
+        .fill-r1 { fill: #1D4ED8; } /* Farmacista - Blue */
+        .fill-r2 { fill: #3B82F6; } /* Medici - Light Blue */
+        .fill-r3 { fill: #60A5FA; } /* Altri - Very Light Blue */
+
+        .fill-s1 { fill: #EC4899; } /* Female - Pink */
+        .fill-s2 { fill: #2563EB; } /* Male - Strong Blue */
+
+        .fill-g1 { fill: #059669; } /* Incidente Diverso da Grave - Green */
+        .fill-g2 { fill: #DC2626; } /* Incidente Grave - Red */
+
+        /* Bar chart styling for visual emphasis */
+        .bar-label {
+            position: absolute;
+            right: -2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: 600;
+        }
+
+        /* Utility for SVG dasharray calculation (used by JS to simulate the pie chart arcs) */
+        /*
+            Percentage = 50% (IIb) -> dasharray: 50 100
+            Percentage = 24% (IIa) -> dasharray: 24 100
+            Percentage = 24% (III) -> dasharray: 24 100
+            Percentage = 2% (I) -> dasharray: 2 100
+        */
+    </style>
+</head>
+<body class="p-8">
+
+    <div class="poster-container">
+        <!-- HEADER E CONTESTO -->
+        <header class="mb-10 text-center">
+            <h1 class="text-4xl font-extrabold color-primary tracking-tight mb-2">
+                DISPOSITIVO VIGILANZA IN SICILIA
+            </h1>
+            <p class="text-2xl text-gray-700 font-light italic mb-4">
+                Analisi delle Segnalazioni di Incidente nel Periodo Gennaio-Giugno 2025
+            </p>
+            <div class="inline-flex items-center space-x-4 p-3 bg-gray-100 rounded-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 color-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span class="text-lg font-medium text-gray-800">ASP Regione Sicilia | Dati Presentati al Congresso SIFO 2025</span>
+            </div>
+        </header>
+
+        <!-- INTRODUZIONE E OBIETTIVI -->
+        <section class="mb-10 p-6 bg-blue-50/50 rounded-lg border-l-4 border-primary">
+            <h2 class="text-2xl font-semibold color-primary mb-3 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17l-5-5-4 4-2-2"/></svg>
+                Contesto e Obiettivi
+            </h2>
+            <p class="text-gray-700 leading-relaxed">
+                L’individuazione e il monitoraggio del rischio post-commercializzazione dei Dispositivi Medici (DM) rappresentano una priorità strategica per la sicurezza del paziente. In linea con i Regolamenti (UE) 2017/745 e 2017/746, il presente studio analizza le <strong>54 segnalazioni di incidente</strong> raccolte in un'Azienda Sanitaria Siciliana (ASP) tra Gennaio e Giugno 2025, descrivendone le caratteristiche principali.
+            </p>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- SEZIONE 1: DIAGRAMMA CENTRALE (CLASSE DI RISCHIO) -->
+            <div class="md:col-span-2 p-6 bg-white rounded-xl shadow-lg border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+                    Prevalenza Incidenti per Classe di Rischio DM
+                </h2>
+                <div class="pie-chart-container">
+                    <!-- SVG Pie Chart using percentages as stroke-dasharray (Radius: 100, Circumference: 628) -->
+                    <svg viewBox="0 0 200 200" class="pie-chart w-full h-full max-w-xs">
+                        <!-- Background Circle (2% Classe I) - Placeholder for 100% -->
+                        <circle cx="100" cy="100" r="80" fill="transparent" stroke="#9CA3AF" stroke-width="80" stroke-dasharray="2 98" />
+
+                        <!-- Classe III (24%) - Starts after Classe I (2%) -->
+                        <circle cx="100" cy="100" r="80" fill="transparent" class="fill-c3" stroke-width="80" stroke-dasharray="24 100" stroke-dashoffset="-2" />
+
+                        <!-- Classe IIa (24%) - Starts after Classe I + Classe III (26%) -->
+                        <circle cx="100" cy="100" r="80" fill="transparent" class="fill-c2" stroke-width="80" stroke-dasharray="24 100" stroke-dashoffset="-26" />
+
+                        <!-- Classe IIb (50%) - Starts after Classe I + Classe III + Classe IIa (50%) -->
+                        <circle cx="100" cy="100" r="80" fill="transparent" class="fill-c1" stroke-width="80" stroke-dasharray="50 100" stroke-dashoffset="-50" />
+
+                        <!-- Center Label -->
+                        <text x="100" y="90" text-anchor="middle" class="text-4xl font-extrabold" fill="#1F2937">50%</text>
+                        <text x="100" y="115" text-anchor="middle" class="text-sm font-medium" fill="#4B5563">CLASSE IIb</text>
+                    </svg>
+                    <!-- Legenda -->
+                    <div class="absolute right-0 top-1/2 transform -translate-y-1/2 space-y-3 p-4 bg-gray-50 rounded-lg shadow-inner border border-gray-100">
+                        <div class="flex items-center">
+                            <span class="w-4 h-4 rounded mr-2 bg-primary fill-c1"></span>
+                            <span class="text-gray-700">Classe IIb: <strong class="color-primary">50%</strong></span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="w-4 h-4 rounded mr-2 bg-secondary fill-c2" style="background-color: #34D399;"></span>
+                            <span class="text-gray-700">Classe IIa: <strong class="color-secondary">24%</strong></span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="w-4 h-4 rounded mr-2 bg-secondary fill-c3"></span>
+                            <span class="text-gray-700">Classe III: <strong class="color-secondary">24%</strong></span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="w-4 h-4 rounded mr-2 fill-c4" style="background-color: #9CA3AF;"></span>
+                            <span class="text-gray-700">Classe I: 2%</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-4 text-center text-gray-500 text-sm">
+                    I dispositivi a rischio più elevato (IIb e III) rappresentano il 74% degli incidenti segnalati.
+                </p>
+            </div>
+
+            <!-- SEZIONE 2: GRAFICO A BARRE (SEGNALATORE) - LATERAL FOCUS -->
+            <div class="p-6 bg-white rounded-xl shadow-lg border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+                    Distribuzione Segnalazioni per Operatore
+                </h2>
+                <div class="space-y-6">
+                    <div class="relative">
+                        <div class="text-sm font-medium text-gray-500 mb-1">Farmacista</div>
+                        <div class="h-8 bg-primary rounded-full relative fill-r1" style="width: 100%;">
+                            <span class="bar-label color-primary">68,51%</span>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="text-sm font-medium text-gray-500 mb-1">Medici</div>
+                        <div class="h-8 bg-blue-300 rounded-full relative fill-r2" style="width: 43%;"> <!-- 29.63% relative to 68.51% is ~43% -->
+                            <span class="bar-label text-blue-500">29,63%</span>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="text-sm font-medium text-gray-500 mb-1">Altri Operatori Sanitari</div>
+                        <div class="h-8 bg-blue-100 rounded-full relative fill-r3" style="width: 3%;"> <!-- 1.85% relative to 68.51% is ~3% -->
+                            <span class="bar-label text-blue-400">1,85%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 p-3 bg-green-50 rounded-lg text-center">
+                    <p class="text-sm font-semibold color-secondary">
+                        Il **Farmacista SSN** svolge un ruolo centrale, gestendo oltre i due terzi delle segnalazioni totali.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SEZIONE 3: DATI AGGIUNTIVI (SESSO E GRAVITÀ) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+            <!-- SOTTODATO 1: DISTRIBUZIONE PER SESSO -->
+            <div class="p-6 bg-white rounded-xl shadow-lg border border-gray-200">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-pink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5c-4.4 0-8-3.6-8-8 0-6.5 8-12 8-12s8 5.5 8 12c0 4.4-3.6 8-8 8z"/><path d="M12 11a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+                    Distribuzione per Sesso
+                </h3>
+                <div class="flex justify-around items-center h-20">
+                    <div class="text-center">
+                        <p class="text-4xl font-extrabold text-pink-600">61.11%</p>
+                        <p class="text-sm text-gray-500">Femminile</p>
+                    </div>
+                    <div class="w-1 h-full bg-gray-200 rounded-full"></div>
+                    <div class="text-center">
+                        <p class="text-4xl font-extrabold text-blue-700">38.89%</p>
+                        <p class="text-sm text-gray-500">Maschile</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOTTODATO 2: CLASSIFICAZIONE PER GRAVITÀ -->
+            <div class="p-6 bg-white rounded-xl shadow-lg border border-gray-200">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-red-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Classificazione per Gravità
+                </h3>
+                <div class="flex flex-col space-y-2">
+                    <div class="flex justify-between text-sm font-medium">
+                        <span>Incidente Diverso da Grave (N=49)</span>
+                        <span class="font-bold color-secondary">90.74%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-4">
+                        <div class="h-4 bg-secondary rounded-full" style="width: 90.74%;"></div>
+                    </div>
+                    <div class="flex justify-between text-sm font-medium pt-4">
+                        <span>Incidente Grave (N=5)</span>
+                        <span class="font-bold text-red-600">9.26%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-4">
+                        <div class="h-4 bg-red-600 rounded-full" style="width: 9.26%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONCLUSIONI -->
+        <section class="mt-10 p-6 bg-green-50 rounded-xl border-l-4 border-secondary">
+            <h2 class="text-2xl font-semibold color-secondary mb-3 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 17V10"/><path d="M12 7h.01"/></svg>
+                Conclusioni e Prospettive
+            </h2>
+            <p class="text-gray-700 leading-relaxed">
+                L'analisi evidenzia una prevalenza di segnalazioni da dispositivi di Classe IIb e III e una notevole incidenza nel sesso femminile. Il **Farmacista** si conferma come un pilastro del sistema di Dispositivo Vigilanza locale, supportando attivamente la comunicazione tempestiva e capillare degli incidenti. Si sottolinea la necessità di **aumentare la qualità e il livello di segnalazione** da parte di tutti gli operatori sanitari per un sistema di monitoraggio post-commercializzazione sempre più robusto ed efficiente.
+            </p>
+        </section>
+
+    </div>
+</body>
+</html>
